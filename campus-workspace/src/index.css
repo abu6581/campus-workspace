@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 25% 97%;
+    --foreground: 215 28% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 14%;
+    --primary: 188 62% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 22% 92%;
+    --secondary-foreground: 215 28% 18%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 14% 40%;
+    --destructive: 0 68% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 86%;
+    --input: 214 20% 80%;
+    --ring: 188 62% 30%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+  }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1) translateX(0); }
+  to   { transform: scale(1.2) translateX(-3%); }
+}
+
+.hero-bg {
+  background-image: url("/campus.jpg.png");
+  background-size: cover;
+  background-position: center;
+  filter: url(#cartoon) saturate(1.5) contrast(1.1);
+  animation: slow-zoom 20s ease-in-out infinite alternate;
+}
+
+/* meghe */
+@keyframes drift {
+  from { transform: translateX(-200px); }
+  to   { transform: translateX(110vw); }
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  background: #fff;
+  border-radius: 999px;
+  opacity: 0.92;
+  animation: drift linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before { width: 50%; height: 150%; left: 15%; top: -70%; }
+.cloud::after  { width: 36%; height: 115%; right: 14%; top: -45%; }
+
+/* pakhi */
+@keyframes fly {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(110vw); }
+}
+@keyframes flap {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.45); }
+}
+
+.bird {
+  position: absolute;
+  left: 0;
+  width: 36px;
+  animation: fly linear infinite;
+}
+.bird path {
+  transform-origin: center;
+  animation: flap 0.45s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg, .cloud, .bird, .bird path { animation: none; }
+}
